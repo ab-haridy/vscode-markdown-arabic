@@ -5,10 +5,17 @@
 	margin-left: auto;
 }
 
-/* The built-in style pushes headings to the left. An alignment written in the Markdown still
-   wins, because it is an inline style. */
-.markdown-body table:has(> thead > tr:dir(rtl)) th {
-	text-align: start;
+/* A cell has no direction, so it follows the first letter of its row. A row that starts with code
+   turns its Arabic cells around. "plaintext" lets each cell follow its own letters. */
+.markdown-body table[dir="auto"] :is(th, td):not([dir]) {
+	unicode-bidi: plaintext;
+}
+
+/* The cells of an Arabic table line up on the right, English ones too. An alignment written in the
+   Markdown still wins, because it is an inline style. */
+.markdown-body table:has(> thead > tr:dir(rtl)) :is(th, td):not([dir]) {
+	direction: rtl;
+	text-align: right;
 }
 
 /* The bar of a quote is always on the left. The first block of the quote decides its side. */
@@ -90,6 +97,19 @@
 }
 
 .markdown-body:not(:has(> .arabic-markdown-compact))
-	:is(p, li, th, td, summary):dir(rtl) {
+	:is(p, li, th, td, summary):dir(rtl),
+.markdown-body:not(:has(> .arabic-markdown-compact))
+	table:has(> thead > tr:dir(rtl))
+	:is(th, td) {
 	line-height: max(1.8, var(--markdown-line-height, 1.6));
+}
+
+/* An image that floats beside text touches it. Beside Arabic text it gets the distance that GitHub
+   leaves. The image stands in the paragraph itself, or right before it. */
+.markdown-body :is(p:dir(rtl) > img, img:has(+ p:dir(rtl)))[align="right"] {
+	margin-left: 20px;
+}
+
+.markdown-body :is(p:dir(rtl) > img, img:has(+ p:dir(rtl)))[align="left"] {
+	margin-right: 20px;
 }
