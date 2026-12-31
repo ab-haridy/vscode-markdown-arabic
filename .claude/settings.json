@@ -1,0 +1,25 @@
+{
+	"permissions": {
+		"deny": [
+			"Read(./.env*)",
+			"Read(**/.env*)",
+			"Bash(rm -rf *)",
+			"Bash(rm -fr *)",
+			"Bash(rm -r *)",
+			"Bash(git push *--force*)",
+			"Bash(git push -f*)",
+			"Bash(git push * -f*)",
+			"Bash(git reset *--hard*)",
+			"Bash(git clean *)",
+			"Bash(*vsce publish*)",
+			"Bash(*vsce unpublish*)"
+		],
+		"ask": [
+			"Bash(rm *)",
+			"Bash(git push*)",
+			"Bash(gh pr merge*)",
+			"Bash(npm install *)"
+		]
+	},
+	"attribution": { "commit": "", "pr": "" }
+}
