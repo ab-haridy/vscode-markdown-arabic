@@ -1,0 +1,12 @@
+/* VS Code gives every row and cell its own direction, but the table itself always runs from the
+   left, so the first column of an Arabic table lands on the wrong side. The header row decides. */
+.markdown-body table:has(> thead > tr:dir(rtl)) {
+	direction: rtl;
+	margin-left: auto;
+}
+
+/* The built-in style pushes headings to the left. An alignment written in the Markdown still
+   wins, because it is an inline style. */
+.markdown-body table:has(> thead > tr:dir(rtl)) th {
+	text-align: start;
+}
