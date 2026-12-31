@@ -6,7 +6,7 @@
 	"private": true,
 	"type": "module",
 	"publisher": "abdelrahman-haridy",
-	"license": "UNLICENSED",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/ab-haridy/vscode-markdown-arabic.git"
@@ -73,7 +73,8 @@
 		"images",
 		"src",
 		"styles",
-		"README.md"
+		"README.md",
+		"LICENSE"
 	],
 	"scripts": {
 		"format": "biome check --write .",
@@ -81,7 +82,7 @@
 		"typecheck": "tsc",
 		"pretest": "node test/download.ts",
 		"test": "node --test --test-concurrency=2 test/*.test.ts",
-		"build": "vsce package --no-dependencies --skip-license --out arabic-markdown-preview.vsix"
+		"build": "vsce package --no-dependencies --out arabic-markdown-preview.vsix"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",

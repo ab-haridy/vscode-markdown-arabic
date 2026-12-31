@@ -89,3 +89,7 @@ Abdelrahman has been building and shipping software since 2015: more than 70 dig
 - **At scale:** has led front-end work on large platforms, including a global healthcare company's medical site serving 19 countries.
 - **Products:** his templates and Angular components on Envato have sold 125 times.
 - **Teaches:** has taught tech skills at several Egyptian universities, trained web developers at Egypt's Information Technology Institute (ITI) from 2016 to 2019, and is listed among the Top 50 front-end mentors on ADPList.
+
+## License
+
+[MIT](LICENSE). You may use, change and share the code, as long as the copyright notice stays with it.
