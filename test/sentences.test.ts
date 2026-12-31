@@ -15,6 +15,7 @@ after(() => preview?.close());
 
 const RIGHT = [
 	["h1", "Markdown بالعربية"],
+	["h2", "Markdown بالعربية"],
 	["p", "npm أداة"],
 	["p", "npm ci يثبّت"],
 	["p", "https://example.com رابط"],

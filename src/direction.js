@@ -131,7 +131,8 @@ function isMostlyArabic(text) {
 	const plain = text.replace(SYNTAX, "");
 	const arabic = plain.match(/(?=\p{L})\p{Script=Arabic}/gu)?.length ?? 0;
 	const all = plain.match(/\p{L}/gu)?.length ?? 0;
-	return arabic * 2 > all;
+	// A title like "Markdown بالعربية" has as many letters of each, and is Arabic.
+	return arabic > 0 && arabic * 2 >= all;
 }
 
 /**
