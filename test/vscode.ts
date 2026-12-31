@@ -9,6 +9,10 @@ const ROOT = resolve(import.meta.dirname, "..");
 export interface Preview {
 	/** The document that holds the rendered Markdown. */
 	frame: Frame;
+	/** Changes the user settings while VS Code runs. The page may be built again after it. */
+	configure(settings: Record<string, unknown>): Promise<void>;
+	/** Finds the page again, because VS Code replaces the frame when it builds the page. */
+	refresh(): Promise<void>;
 	close(): Promise<void>;
 }
 
@@ -26,17 +30,20 @@ export async function openPreview(
 	// Short, because macOS limits the length of socket paths inside it.
 	const home = await mkdtemp(join(tmpdir(), "mda-"));
 	await mkdir(join(home, "User"), { recursive: true });
-	await writeFile(
-		join(home, "User", "settings.json"),
-		JSON.stringify({
-			"workbench.editorAssociations": {
-				"*.md": "vscode.markdown.preview.editor",
-			},
-			"workbench.startupEditor": "none",
-			"telemetry.telemetryLevel": "off",
-			"update.mode": "none",
-		}),
-	);
+	const configure = (settings: Record<string, unknown>) =>
+		writeFile(
+			join(home, "User", "settings.json"),
+			JSON.stringify({
+				"workbench.editorAssociations": {
+					"*.md": "vscode.markdown.preview.editor",
+				},
+				"workbench.startupEditor": "none",
+				"telemetry.telemetryLevel": "off",
+				"update.mode": "none",
+				...settings,
+			}),
+		);
+	await configure({});
 	const app = await _electron.launch({
 		executablePath,
 		args: [
@@ -54,14 +61,18 @@ export async function openPreview(
 		await app.close();
 		await rm(home, { recursive: true, force: true });
 	};
+	const find = () =>
+		findPreview(() => app.windows().flatMap((w) => w.frames()), selector);
 	try {
-		return {
-			frame: await findPreview(
-				() => app.windows().flatMap((w) => w.frames()),
-				selector,
-			),
+		const preview: Preview = {
+			frame: await find(),
+			configure,
+			refresh: async () => {
+				preview.frame = await find();
+			},
 			close,
 		};
+		return preview;
 	} catch (error) {
 		await close();
 		throw error;

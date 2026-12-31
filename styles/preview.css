@@ -81,3 +81,15 @@
 	direction: ltr;
 	unicode-bidi: isolate;
 }
+
+/* Vowel marks need more height than Latin letters. The built-in 1.25 of a heading is less than its
+   marks take, so its lines run into each other. A taller line that the user chose is kept. */
+.markdown-body:not(:has(> .arabic-markdown-compact))
+	:is(h1, h2, h3, h4, h5, h6):dir(rtl) {
+	line-height: 1.7;
+}
+
+.markdown-body:not(:has(> .arabic-markdown-compact))
+	:is(p, li, th, td, summary):dir(rtl) {
+	line-height: max(1.8, var(--markdown-line-height, 1.6));
+}

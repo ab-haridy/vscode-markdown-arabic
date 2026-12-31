@@ -65,11 +65,19 @@ test("an English sentence looks the same with and without the style", async () =
 			const ours = [...document.styleSheets].filter((sheet) =>
 				sheet.href?.endsWith("/styles/preview.css"),
 			);
-			const boxes = () =>
-				[sentence, ...sentence.querySelectorAll("*")].map((element) => {
-					const { left, top, width, height } = element.getBoundingClientRect();
-					return [left, top, width, height];
-				});
+			// Measured from the sentence itself, because the Arabic blocks above it change height.
+			const boxes = () => {
+				const page = sentence.getBoundingClientRect();
+				return [sentence, ...sentence.querySelectorAll("*")]
+					.map((element) => element.getBoundingClientRect())
+					.filter(({ width, height }) => width > 0 && height > 0)
+					.map(({ left, top, width, height }) => [
+						left - page.left,
+						top - page.top,
+						width,
+						height,
+					]);
+			};
 			const withStyle = boxes();
 			for (const sheet of ours) sheet.disabled = true;
 			const without = boxes();

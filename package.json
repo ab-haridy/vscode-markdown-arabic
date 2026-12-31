@@ -32,6 +32,16 @@
 		}
 	},
 	"contributes": {
+		"configuration": {
+			"title": "Arabic Markdown Preview",
+			"properties": {
+				"arabicMarkdownPreview.lineSpacing": {
+					"type": "boolean",
+					"default": true,
+					"description": "Give Arabic text taller lines in the Markdown preview, so vowel marks do not touch the line above or below."
+				}
+			}
+		},
 		"markdown.markdownItPlugins": true,
 		"markdown.previewStyles": [
 			"./styles/preview.css"
@@ -52,6 +62,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",
 		"@types/node": "24.19.5",
+		"@types/vscode": "1.145.0",
 		"@vscode/test-electron": "4.0.0",
 		"@vscode/vsce": "4.1.1",
 		"playwright-core": "1.66.1",

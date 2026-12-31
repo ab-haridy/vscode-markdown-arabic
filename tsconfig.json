@@ -3,7 +3,7 @@
 		"target": "esnext",
 		"module": "nodenext",
 		"lib": ["esnext", "dom", "dom.iterable"],
-		"types": ["node"],
+		"types": ["node", "vscode"],
 		"strict": true,
 		"noEmit": true,
 		"allowJs": true,
