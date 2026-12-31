@@ -41,6 +41,35 @@ test("every kind has its own colour", async () => {
 	assert.equal(new Set(alerts.map(({ color }) => color)).size, 5);
 });
 
+test("every kind has its own icon, before its title", async () => {
+	const icons = await preview.frame
+		.locator(".arabic-markdown-alert-title")
+		.evaluateAll((titles) =>
+			titles.map((title) => {
+				const icon = title.querySelector("svg");
+				const words = document.createRange();
+				if (!icon || !title.lastChild) throw new Error("the title has no icon");
+				words.selectNodeContents(title.lastChild);
+				const place = icon.getBoundingClientRect();
+				const text = words.getBoundingClientRect();
+				return {
+					lines: icon.innerHTML,
+					width: place.width,
+					before:
+						getComputedStyle(title).direction === "rtl"
+							? place.left >= text.right
+							: place.right <= text.left,
+				};
+			}),
+		);
+	assert.equal(icons.length, 6);
+	assert.equal(new Set(icons.map(({ lines }) => lines)).size, 5);
+	for (const { width, before } of icons) {
+		assert.ok(width > 10 && width < 24, `${width}px`);
+		assert.ok(before);
+	}
+});
+
 test("an English alert has an English title and its bar on the left", async () => {
 	const alert = await find("An English note");
 	assert.equal(alert.title, "Note");
