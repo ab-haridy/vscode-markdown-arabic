@@ -10,3 +10,54 @@
 .markdown-body table:has(> thead > tr:dir(rtl)) th {
 	text-align: start;
 }
+
+/* The bar of a quote is always on the left. The first block of the quote decides its side. */
+.markdown-body
+	blockquote[dir="auto"]:has(
+		> :is(p, h1, h2, h3, h4, h5, h6):first-child:dir(rtl),
+		> :is(ul, ol):first-child > li:first-child:dir(rtl),
+		> :is(ul, ol):first-child > li:first-child > p:first-child:dir(rtl)
+	) {
+	padding: 0 10px 0 16px;
+	border-width: 0 5px 0 0;
+	border-style: none solid none none;
+}
+
+/* A nested list stays on the side of the list around it. */
+.markdown-body li > :is(ul, ol)[dir="auto"] {
+	direction: inherit;
+}
+
+/* Every item takes its own direction, so the markers of a mixed list land on both sides. The first
+   item of the outermost list decides for all of them. A list with no Arabic matches nothing here.
+   An item with blank lines around it holds its text in a paragraph, and has no direction itself. */
+:is(.markdown-body, .markdown-body :not(li))
+	> :is(ul, ol)[dir="auto"]:has(li:dir(rtl), li > p:dir(rtl)) {
+	direction: ltr;
+	text-align: left;
+}
+
+:is(.markdown-body, .markdown-body :not(li))
+	> :is(ul, ol)[dir="auto"]:has(
+		> li:first-child:dir(rtl),
+		> li:first-child > p:first-child:dir(rtl)
+	) {
+	direction: rtl;
+	text-align: right;
+}
+
+/* "plaintext" keeps the words of each item in their own order, whatever side the marker is on. */
+.markdown-body
+	:is(ul, ol)[dir="auto"]:has(li:dir(rtl), li > p:dir(rtl))
+	li[dir="auto"] {
+	direction: inherit;
+	unicode-bidi: plaintext;
+}
+
+.markdown-body li > :is(pre, blockquote, table) {
+	text-align: start;
+}
+
+.markdown-body li > pre {
+	direction: ltr;
+}
