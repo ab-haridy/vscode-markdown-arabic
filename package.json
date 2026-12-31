@@ -2,8 +2,7 @@
 	"name": "arabic-markdown-preview",
 	"displayName": "Arabic Markdown Preview",
 	"description": "Shows Arabic Markdown correctly in the built-in preview: right to left, mixed with English and code. يعرض العربية عرضًا صحيحًا في معاينة Markdown المدمجة.",
-	"version": "0.0.1",
-	"private": true,
+	"version": "0.1.0",
 	"type": "module",
 	"publisher": "abdelrahman-haridy",
 	"license": "MIT",
@@ -74,6 +73,7 @@
 		"src",
 		"styles",
 		"README.md",
+		"CHANGELOG.md",
 		"LICENSE"
 	],
 	"scripts": {
