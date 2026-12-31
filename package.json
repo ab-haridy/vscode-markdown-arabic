@@ -40,6 +40,11 @@
 					"default": true,
 					"description": "Show \"- [x]\" as a checkbox in the Markdown preview. Turn it off if another extension does this."
 				},
+				"arabicMarkdownPreview.alerts": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show quotes that start with \"[!NOTE]\" as alerts in the Markdown preview, as GitHub does. Turn it off if another extension does this."
+				},
 				"arabicMarkdownPreview.lineSpacing": {
 					"type": "boolean",
 					"default": true,

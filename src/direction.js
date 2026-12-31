@@ -1,6 +1,6 @@
 /**
  * The parts of markdown-it that this file uses.
- * @typedef {{ type: string, content: string, markup: string, children: Token[] | null,
+ * @typedef {{ type: string, content: string, markup: string, level: number, children: Token[] | null,
  *   attrJoin(name: string, value: string): void }} Token
  * @typedef {{ tokens: Token[], Token: new (type: string, tag: string, nesting: number) => Token }} State
  * @typedef {{
@@ -79,17 +79,28 @@ function isArabicImage(children) {
 
 /**
  * The browser looks at every letter, code and addresses too, so the first one is taken from all
- * of them. Only what the reader reads is counted.
+ * of them.
  * @param {Token[]} children
  */
-function needsMark(children) {
+function startsInArabic(children) {
 	const all = children
 		.filter(({ type }) => type !== "image" && type !== "html_inline")
 		.map(({ content }) => content)
 		.join("");
-	return (
-		!/^\P{L}*\p{Script=Arabic}/u.test(all) && isMostlyArabic(words(children))
-	);
+	return /^\P{L}*\p{Script=Arabic}/u.test(all);
+}
+
+/** @param {Token[]} children */
+function needsMark(children) {
+	return !startsInArabic(children) && isMostlyArabic(words(children));
+}
+
+/**
+ * Whether a block runs from the right, with the help of a mark or without it.
+ * @param {Token[]} children
+ */
+export function readsFromRight(children) {
+	return startsInArabic(children) || isMostlyArabic(words(children));
 }
 
 /** @param {string} text */

@@ -135,3 +135,36 @@ body:is(.vscode-dark, .vscode-high-contrast:not(.vscode-high-contrast-light))
 	.arabic-markdown-box {
 	color-scheme: dark;
 }
+
+/* An alert is a quote with a title, so its bar follows the rule of quotes above. The title is an
+   Arabic word in an Arabic alert. Its colour is mixed with the text colour to stay readable. */
+.markdown-body .arabic-markdown-alert {
+	--arabic-markdown-alert: var(--vscode-charts-blue);
+	border-color: var(--arabic-markdown-alert);
+}
+
+.markdown-body .arabic-markdown-alert-tip {
+	--arabic-markdown-alert: var(--vscode-charts-green);
+}
+
+.markdown-body .arabic-markdown-alert-important {
+	--arabic-markdown-alert: var(--vscode-charts-purple);
+}
+
+.markdown-body .arabic-markdown-alert-warning {
+	--arabic-markdown-alert: var(--vscode-charts-yellow);
+}
+
+.markdown-body .arabic-markdown-alert-caution {
+	--arabic-markdown-alert: var(--vscode-charts-red);
+}
+
+.markdown-body .arabic-markdown-alert-title {
+	margin-bottom: 0.25em;
+	color: color-mix(
+		in srgb,
+		var(--arabic-markdown-alert) 65%,
+		var(--vscode-editor-foreground)
+	);
+	font-weight: 600;
+}

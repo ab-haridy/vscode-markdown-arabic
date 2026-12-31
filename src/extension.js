@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { drawAlerts } from "./alerts.js";
 import { markArabicSentences } from "./direction.js";
 import { allowCompactLines } from "./spacing.js";
 import { drawTaskBoxes } from "./tasks.js";
@@ -20,8 +21,9 @@ export function activate(context) {
 	return {
 		/** @param {import("./direction.js").MarkdownIt} md */
 		extendMarkdownIt: (md) => {
-			// Boxes come first, so the "x" of a task is not counted as a word of its sentence.
+			// These come first, so "[x]" and "[!NOTE]" are gone before the letters are counted.
 			drawTaskBoxes(md, () => isOn("taskLists"));
+			drawAlerts(md, () => isOn("alerts"));
 			markArabicSentences(md);
 			return allowCompactLines(md, () => !isOn("lineSpacing"));
 		},
