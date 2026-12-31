@@ -186,3 +186,16 @@ body:is(.vscode-dark, .vscode-high-contrast:not(.vscode-high-contrast-light))
 	display: inline-block;
 	text-decoration: none;
 }
+
+/* The kind of an alert is told by its icon and its word too, not by its colour alone. */
+.markdown-body .arabic-markdown-alert-title svg {
+	width: 1.15em;
+	height: 1.15em;
+	margin-inline-end: 0.4em;
+	vertical-align: -0.2em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
