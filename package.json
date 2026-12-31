@@ -4,7 +4,7 @@
 	"description": "Shows Arabic Markdown correctly in the built-in preview: right to left, mixed with English and code. يعرض العربية عرضًا صحيحًا في معاينة Markdown المدمجة.",
 	"version": "0.1.0",
 	"type": "module",
-	"publisher": "abdelrahman-haridy",
+	"publisher": "ab-haridy",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
