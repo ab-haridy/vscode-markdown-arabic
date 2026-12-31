@@ -12,6 +12,22 @@ A VS Code extension that makes the built-in Markdown preview show Arabic correct
 - **Images:** an image on its own line with an Arabic alternative text is on the right.
 - **Inline code and maths:** they are isolated from the Arabic sentence around them, so the dashes of `--force` stay in place.
 
+## Usage
+
+The formatting works on its own once the extension is installed. Open a Markdown file, then open its preview in one of these ways:
+
+- **In a new tab:** `Cmd+Shift+V`, or `Ctrl+Shift+V` on Windows and Linux.
+- **Beside the file:** `Cmd+K` then `V`, or `Ctrl+K` then `V`. The preview stays open and follows the Markdown file you switch to.
+- **Always, with no shortcut:** add this to `settings.json`, and Markdown files open as a preview:
+
+  ```json
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.preview.editor"
+  }
+  ```
+
+  To edit a file, right-click its tab and choose **Reopen Editor With…**, then **Text Editor**.
+
 ## Settings
 
 | Setting | Default | What it does |
