@@ -12,6 +12,7 @@ A VS Code extension that makes the built-in Markdown preview show Arabic correct
 - **Images:** an image on its own line with an Arabic alternative text is on the right.
 - **Inline code and maths:** they are isolated from the Arabic sentence around them, so the dashes of `--force` stay in place.
 - **Task lists:** `- [x]` is shown as a checkbox, on the right in an Arabic list.
+- **GitHub alerts:** `[!NOTE]` and the other four kinds are shown in colour, with an Arabic title when the text is Arabic.
 
 ## Usage
 
@@ -34,6 +35,7 @@ The formatting works on its own once the extension is installed. Open a Markdown
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `arabicMarkdownPreview.taskLists` | `true` | Shows `- [x]` as a checkbox. Turn it off if another extension does this |
+| `arabicMarkdownPreview.alerts` | `true` | Shows `> [!NOTE]` as a coloured alert, as GitHub does. Turn it off if another extension does this |
 | `arabicMarkdownPreview.lineSpacing` | `true` | Taller lines for Arabic text, so vowel marks do not touch the line above or below |
 
 ## Run it locally

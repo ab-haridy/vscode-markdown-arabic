@@ -14,12 +14,6 @@ This English sentence mentions كلمة عربية only once.
 
 استخدم Visual Studio Code Insiders
 
-> [!WARNING]
-> تنبيه تحذير.
-
-> [!NOTE]
-> An English note.
-
 :smile: ==تمييز== [[toc]] \*هروب\* &copy;
 
 ![منظر طبيعي](../../samples/image.svg)

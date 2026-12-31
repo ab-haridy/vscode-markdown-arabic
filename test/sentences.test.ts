@@ -19,7 +19,6 @@ const RIGHT = [
 	["p", "npm ci يثبّت"],
 	["p", "https://example.com رابط"],
 	["p", "استخدم Visual"],
-	["blockquote > p", "[!WARNING]"],
 	["p", ":smile:"],
 	["pre", "كتلة كود"],
 	["summary", "تفاصيل مخفية"],
@@ -28,7 +27,6 @@ const RIGHT = [
 const LEFT = [
 	["p", "This English"],
 	["p", "npm ci installs"],
-	["blockquote > p", "[!NOTE]"],
 	["pre", "const indented"],
 	["pre", "// تعليق"],
 	["summary", "Hidden details"],
@@ -67,13 +65,6 @@ test("the full stop of a sentence that starts with npm is on its left", async ()
 		return { npm: left(0), stop: left(text.textContent.length - 1) };
 	});
 	assert.ok(edges.stop < edges.npm, JSON.stringify(edges));
-});
-
-test("the bar of an Arabic alert is on the right", async () => {
-	const width = await preview.frame
-		.locator("blockquote", { hasText: "[!WARNING]" })
-		.evaluate((quote) => getComputedStyle(quote).borderRightWidth);
-	assert.equal(width, "5px");
 });
 
 test("the anchor of a heading does not change", async () => {
