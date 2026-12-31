@@ -61,7 +61,13 @@ const items = [1, 2]; // تعليق عربي
 
 [ref]: https://example.com "عنوان الرابط"
 
-![صورة بديلة](data:image/gif;base64,R0lGODlhAQABAAAAACw=)
+![صورة بديلة](image.svg)
+
+<img align="right" width="96" src="image.svg" alt="صورة عائمة">
+
+نص عربي بجانب صورة عائمة، وبينهما مسافة.
+
+<br clear="right">
 
 حاشية[^1].
 
