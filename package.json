@@ -35,6 +35,11 @@
 		"configuration": {
 			"title": "Arabic Markdown Preview",
 			"properties": {
+				"arabicMarkdownPreview.taskLists": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show \"- [x]\" as a checkbox in the Markdown preview. Turn it off if another extension does this."
+				},
 				"arabicMarkdownPreview.lineSpacing": {
 					"type": "boolean",
 					"default": true,
