@@ -7,6 +7,12 @@ updates:
     groups:
       development:
         patterns: ["*"]
+    ignore:
+      # Must not be newer than "engines.vscode" in package.json, or the build fails.
+      - dependency-name: "@types/vscode"
+      # Follows the version of Node in .nvmrc.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
