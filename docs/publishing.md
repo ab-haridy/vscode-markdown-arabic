@@ -10,7 +10,7 @@
 4. ارفع الملف من [صفحة إدارة الناشر](https://marketplace.visualstudio.com/manage).
 5. ضع وسم git برقم الإصدار.
 
-قبل أول نشر: احذف `private` من `package.json`، وأضف `LICENSE` بعد قرار الرخصة.
+قبل أول نشر: احذف `private` من `package.json`.
 
 للنشر الآلي لاحقًا استخدم النشر الموثوق من GitHub Actions، لا رمز PAT عامًا، فهذه الرموز تتوقف في 27 يناير 2027.
 
