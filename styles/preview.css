@@ -68,3 +68,16 @@
 	direction: rtl;
 	text-align: right;
 }
+
+/* Inside an Arabic sentence, the dashes of "--force" and the power of "x²" move to the wrong side.
+   "plaintext" gives each piece of code the direction of its own letters, so a function with an
+   Arabic name still reads from the right. Code blocks have rules of their own above. */
+.markdown-body :not(pre) > :is(code, kbd):not([dir]) {
+	direction: ltr;
+	unicode-bidi: plaintext;
+}
+
+.markdown-body .katex {
+	direction: ltr;
+	unicode-bidi: isolate;
+}

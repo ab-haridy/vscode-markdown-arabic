@@ -46,7 +46,7 @@
 		"format": "biome check --write .",
 		"lint": "biome ci .",
 		"typecheck": "tsc",
-		"test": "node --test test/*.test.ts",
+		"test": "node --test --test-concurrency=2 test/*.test.ts",
 		"build": "vsce package --no-dependencies --skip-license --out arabic-markdown-preview.vsix"
 	},
 	"devDependencies": {

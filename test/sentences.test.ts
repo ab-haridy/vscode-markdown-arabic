@@ -16,6 +16,8 @@ after(() => preview?.close());
 const RIGHT = [
 	["h1", "Markdown بالعربية"],
 	["p", "npm أداة"],
+	["p", "npm ci يثبّت"],
+	["p", "https://example.com رابط"],
 	["p", "استخدم Visual"],
 	["li", "[x] مهمة"],
 	["li", "[ ] مهمة"],
@@ -27,6 +29,7 @@ const RIGHT = [
 
 const LEFT = [
 	["p", "This English"],
+	["p", "npm ci installs"],
 	["li", "[x] Finished"],
 	["li", "[ ] Open"],
 	["blockquote > p", "[!NOTE]"],

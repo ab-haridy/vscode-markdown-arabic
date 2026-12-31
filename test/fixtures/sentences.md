@@ -4,6 +4,12 @@
 
 npm أداة لتثبيت الحزم.
 
+`npm ci` يثبّت الحزم كلها.
+
+https://example.com رابط في أول الجملة.
+
+`npm ci` installs every package.
+
 This English sentence mentions كلمة عربية only once.
 
 استخدم Visual Studio Code Insiders

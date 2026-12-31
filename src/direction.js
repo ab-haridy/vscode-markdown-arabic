@@ -28,7 +28,7 @@ export function markArabicSentences(md) {
 		for (const token of state.tokens) {
 			if (token.type === "inline" && token.children) {
 				// The content stays empty, because VS Code builds heading anchors from it.
-				if (needsMark(words(token.children)) || isArabicImage(token.children))
+				if (needsMark(token.children) || isArabicImage(token.children))
 					token.children.unshift(new state.Token(MARK, "", 0));
 			} else if (token.type === "code_block") {
 				if (isMostlyArabic(token.content))
@@ -77,9 +77,19 @@ function isArabicImage(children) {
 	return alone && isMostlyArabic(alt.join(" "));
 }
 
-/** @param {string} text */
-function needsMark(text) {
-	return !/^\P{L}*\p{Script=Arabic}/u.test(text) && isMostlyArabic(text);
+/**
+ * The browser looks at every letter, code and addresses too, so the first one is taken from all
+ * of them. Only what the reader reads is counted.
+ * @param {Token[]} children
+ */
+function needsMark(children) {
+	const all = children
+		.filter(({ type }) => type !== "image" && type !== "html_inline")
+		.map(({ content }) => content)
+		.join("");
+	return (
+		!/^\P{L}*\p{Script=Arabic}/u.test(all) && isMostlyArabic(words(children))
+	);
 }
 
 /** @param {string} text */
