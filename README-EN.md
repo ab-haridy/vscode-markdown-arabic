@@ -2,18 +2,30 @@
 
 [العربية](README.md) · **English**
 
-A VS Code extension that makes the built-in Markdown preview show Arabic correctly. It does not modify VS Code's files, and it collects no data.
+The Markdown preview in VS Code gets Arabic wrong when it is mixed with English and code. This extension corrects that same preview, so there is no other viewer to open and nothing to set up.
 
-**Status:** in development, not published yet. It currently fixes:
+| Before | After |
+| --- | --- |
+| ![VS Code alone: the sentence and the table run from the left, and the equation is reversed](docs/images/before.png) | ![With the extension: every Arabic element starts from the right](docs/images/after.png) |
 
-- **Tables:** the first column of an Arabic table is on the right, and the table sits at the right edge of the page.
-- **Quotes and lists:** the bar of an Arabic quote is on the right. All the markers of a list stay on one side, which its first item decides.
-- **Mixed sentences:** a sentence that is mostly Arabic starts from the right, even when its first word is English.
-- **Images:** an image on its own line with an Arabic alternative text is on the right.
-- **Inline code and maths:** they are isolated from the Arabic sentence around them, so the dashes of `--force` stay in place.
-- **Task lists:** `- [x]` is shown as a checkbox, on the right in an Arabic list.
-- **GitHub alerts:** `[!NOTE]` and the other four kinds are shown in colour with an icon, and with an Arabic title when the text is Arabic.
-- **Footnotes:** `[^1]` links to its note at the end of the page, and the note links back.
+## What it corrects
+
+- **Mixed sentences:** a sentence that is mostly Arabic starts from the right, even when its first word is `npm`.
+- **Tables:** the first column is on the right, and each cell follows its own language. An alignment you wrote is kept.
+- **Lists and quotes:** all the markers stay on one side, and the bar of a quote is on the right.
+- **Code and maths in a sentence:** the dashes of `--force` and the power of `x²` stay in place.
+- **Images:** an image with an Arabic alternative text is on the right, and text does not touch it.
+- **Vowel marks:** taller lines, so the marks do not run into each other.
+
+## What it adds
+
+Things that GitHub shows and the built-in preview does not, in Arabic and in English:
+
+- **Task lists:** `- [x]` as checkboxes.
+- **Alerts** such as `> [!NOTE]`, with an icon, and an Arabic title when the text is Arabic.
+- **Footnotes:** `[^1]`, with links both ways.
+
+The rest of an English document stays as it was. The extension does not change your files or VS Code's, collects no data, and makes no network requests.
 
 ## Usage
 
@@ -40,7 +52,7 @@ The formatting works on its own once the extension is installed. Open a Markdown
 | `arabicMarkdownPreview.footnotes` | `true` | Shows `[^1]` as a footnote at the end of the page, as GitHub does. Turn it off if another extension does this |
 | `arabicMarkdownPreview.lineSpacing` | `true` | Taller lines for Arabic text, so vowel marks do not touch the line above or below |
 
-## Run it locally
+## For developers
 
 You need [Node](https://nodejs.org) in the version written in `.nvmrc`, and VS Code 1.145 or later.
 
@@ -53,9 +65,7 @@ npm run build   # builds arabic-markdown-preview.vsix
 
 To try it in your own VS Code, open the `...` menu on the Extensions page, choose **Install from VSIX**, then pick the file. Open `samples/all-elements.md` and press `Cmd+Shift+V`, or `Ctrl+Shift+V` on Windows and Linux.
 
-## Documentation
-
-These pages are in Arabic.
+Documentation, in Arabic:
 
 - [Plan](PLAN.md) and [tasks](TASKS.md)
 - [Architecture](docs/architecture.md)
