@@ -23,7 +23,7 @@
 	blockquote[dir="auto"]:has(
 		> :is(p, h1, h2, h3, h4, h5, h6):first-child:dir(rtl),
 		> :is(ul, ol):first-child > li:first-child:dir(rtl),
-		> :is(ul, ol):first-child > li:first-child > p:first-child:dir(rtl)
+		> :is(ul, ol):first-child > li:first-child > p:first-of-type:dir(rtl)
 	) {
 	padding: 0 10px 0 16px;
 	border-width: 0 5px 0 0;
@@ -47,7 +47,7 @@
 :is(.markdown-body, .markdown-body :not(li))
 	> :is(ul, ol)[dir="auto"]:has(
 		> li:first-child:dir(rtl),
-		> li:first-child > p:first-child:dir(rtl)
+		> li:first-child > p:first-of-type:dir(rtl)
 	) {
 	direction: rtl;
 	text-align: right;
@@ -112,4 +112,26 @@
 
 .markdown-body :is(p:dir(rtl) > img, img:has(+ p:dir(rtl)))[align="left"] {
 	margin-right: 20px;
+}
+
+/* The box of a task stands where the marker of its item would be. The item runs in the direction of
+   its list, so "inline-start" is the right side of an Arabic list, for its English tasks too. */
+.markdown-body li.arabic-markdown-task {
+	list-style: none;
+}
+
+.markdown-body .arabic-markdown-box {
+	float: inline-start;
+	font: inherit;
+	box-sizing: border-box;
+	width: 1em;
+	height: 1em;
+	margin-block: calc((1lh - 1em) / 2);
+	margin-inline: -1.5em 0.5em;
+}
+
+/* A light box on a dark page looks filled, even when it is empty. */
+body:is(.vscode-dark, .vscode-high-contrast:not(.vscode-high-contrast-light))
+	.arabic-markdown-box {
+	color-scheme: dark;
 }

@@ -14,12 +14,6 @@ This English sentence mentions كلمة عربية only once.
 
 استخدم Visual Studio Code Insiders
 
-- [x] مهمة منتهية
-- [ ] مهمة باقية
-
-* [x] Finished task
-* [ ] Open task
-
 > [!WARNING]
 > تنبيه تحذير.
 

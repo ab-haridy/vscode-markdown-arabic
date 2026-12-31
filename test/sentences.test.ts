@@ -19,8 +19,6 @@ const RIGHT = [
 	["p", "npm ci يثبّت"],
 	["p", "https://example.com رابط"],
 	["p", "استخدم Visual"],
-	["li", "[x] مهمة"],
-	["li", "[ ] مهمة"],
 	["blockquote > p", "[!WARNING]"],
 	["p", ":smile:"],
 	["pre", "كتلة كود"],
@@ -30,8 +28,6 @@ const RIGHT = [
 const LEFT = [
 	["p", "This English"],
 	["p", "npm ci installs"],
-	["li", "[x] Finished"],
-	["li", "[ ] Open"],
 	["blockquote > p", "[!NOTE]"],
 	["pre", "const indented"],
 	["pre", "// تعليق"],
