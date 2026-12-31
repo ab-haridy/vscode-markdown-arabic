@@ -61,7 +61,7 @@ const items = [1, 2]; // تعليق عربي
 
 [ref]: https://example.com "عنوان الرابط"
 
-![صورة بديلة](data:image/gif;base64,R0lGODlhAQABAAAAACw=)
+![صورة بديلة](image.svg)
 
 حاشية[^1].
 

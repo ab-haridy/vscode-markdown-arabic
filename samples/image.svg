@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+	<title>منظر طبيعي</title>
+	<rect width="240" height="120" rx="8" fill="#2f6f9f"/>
+	<circle cx="190" cy="34" r="14" fill="#ffd166"/>
+	<path d="M0 112 70 48l44 40 34-28 92 52a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#e8f1f7"/>
+</svg>

@@ -28,7 +28,7 @@ export function markArabicSentences(md) {
 		for (const token of state.tokens) {
 			if (token.type === "inline" && token.children) {
 				// The content stays empty, because VS Code builds heading anchors from it.
-				if (needsMark(words(token.children)))
+				if (needsMark(words(token.children)) || isArabicImage(token.children))
 					token.children.unshift(new state.Token(MARK, "", 0));
 			} else if (token.type === "code_block") {
 				if (isMostlyArabic(token.content))
@@ -58,6 +58,23 @@ function words(children) {
 		else if (type === "softbreak" || type === "hardbreak") text += "\n";
 	}
 	return text;
+}
+
+/**
+ * A block of images alone has no letters to take a direction from, so their alternative text
+ * decides.
+ * @param {Token[]} children
+ */
+function isArabicImage(children) {
+	const alone = children.every(
+		({ type, content }) =>
+			/^(image|link_open|link_close|softbreak|hardbreak)$/.test(type) ||
+			(type === "text" && !/\p{L}/u.test(content)),
+	);
+	const alt = children
+		.filter(({ type }) => type === "image")
+		.map(({ content }) => content);
+	return alone && isMostlyArabic(alt.join(" "));
 }
 
 /** @param {string} text */

@@ -22,6 +22,14 @@ This English sentence mentions كلمة عربية only once.
 
 :smile: ==تمييز== [[toc]] \*هروب\* &copy;
 
+![منظر طبيعي](../../samples/image.svg)
+
+[![شعار داخل رابط](../../samples/image.svg)](https://example.com)
+
+![Landscape](../../samples/image.svg)
+
+![](../../samples/image.svg)
+
     كتلة كود بإزاحة();
 
 <!-- -->

@@ -82,6 +82,27 @@ test("the anchor of a heading does not change", async () => {
 	assert.equal(id, "markdown-بالعربية-عينة");
 });
 
+for (const [alt, side] of [
+	["منظر طبيعي", "right"],
+	["شعار داخل رابط", "right"],
+	["Landscape", "left"],
+	["", "left"],
+]) {
+	test(`an image described as "${alt}" is on the ${side}`, async () => {
+		const gaps = await preview.frame
+			.locator(`.markdown-body p img[alt="${alt}"]`)
+			.evaluate((image) => {
+				const page = image.closest("p")?.getBoundingClientRect();
+				if (!page) throw new Error("the image has no paragraph");
+				const { left, right } = image.getBoundingClientRect();
+				return { left: left - page.left, right: page.right - right };
+			});
+		const [near, far] =
+			side === "right" ? [gaps.right, gaps.left] : [gaps.left, gaps.right];
+		assert.ok(near < 2 && far > 2, JSON.stringify(gaps));
+	});
+}
+
 function measure(selector: string, text: string) {
 	return preview.frame.evaluate(
 		([selector, text]) => {
