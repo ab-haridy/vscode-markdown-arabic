@@ -16,6 +16,11 @@ export interface Preview {
 	close(): Promise<void>;
 }
 
+/** Downloads the VS Code under test, or finds the copy that is already there. */
+export function downloadVSCode() {
+	return downloadAndUnzipVSCode(process.env.VSCODE_VERSION ?? "stable");
+}
+
 /**
  * Opens a Markdown file in the preview of a real, clean VS Code that has only this extension.
  * It is ready when the preview holds an element that matches `selector`.
@@ -24,9 +29,7 @@ export async function openPreview(
 	file: string,
 	selector: string,
 ): Promise<Preview> {
-	const executablePath = await downloadAndUnzipVSCode(
-		process.env.VSCODE_VERSION ?? "stable",
-	);
+	const executablePath = await downloadVSCode();
 	// Short, because macOS limits the length of socket paths inside it.
 	const home = await mkdtemp(join(tmpdir(), "mda-"));
 	await mkdir(join(home, "User"), { recursive: true });
