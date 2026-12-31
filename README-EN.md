@@ -27,6 +27,10 @@ Things that GitHub shows and the built-in preview does not, in Arabic and in Eng
 
 The rest of an English document stays as it was. The extension does not change your files or VS Code's, collects no data, and makes no network requests.
 
+## Install
+
+Install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ab-haridy.arabic-markdown-preview), or search for `Arabic Markdown Preview` on the Extensions page in VS Code. You need VS Code 1.145 or later.
+
 ## Usage
 
 The formatting works on its own once the extension is installed. Open a Markdown file, then open its preview in one of these ways:
@@ -63,7 +67,7 @@ npm test        # downloads VS Code the first time, about 340 MB, then opens it 
 npm run build   # builds arabic-markdown-preview.vsix
 ```
 
-To try it in your own VS Code, open the `...` menu on the Extensions page, choose **Install from VSIX**, then pick the file. Open `samples/all-elements.md` and press `Cmd+Shift+V`, or `Ctrl+Shift+V` on Windows and Linux.
+To try your own build in VS Code, open the `...` menu on the Extensions page, choose **Install from VSIX**, then pick the file. Open `samples/all-elements.md` and press `Cmd+Shift+V`, or `Ctrl+Shift+V` on Windows and Linux.
 
 Documentation, in Arabic:
 

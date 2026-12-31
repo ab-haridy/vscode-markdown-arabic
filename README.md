@@ -29,6 +29,10 @@
 
 بقية المستند الإنجليزي تبقى كما هي. لا تعدّل الإضافة ملفاتك ولا ملفات VS Code، ولا تجمع أي بيانات، ولا تتصل بالشبكة.
 
+## التثبيت
+
+ثبّتها من [متجر VS Code](https://marketplace.visualstudio.com/items?itemName=ab-haridy.arabic-markdown-preview)، أو ابحث عن `Arabic Markdown Preview` في صفحة الإضافات داخل VS Code. تحتاج VS Code 1.145 أو أحدث.
+
 ## الاستعمال
 
 التنسيق يعمل تلقائيًا بعد التثبيت. افتح ملف Markdown، ثم افتح معاينته بإحدى هذه الطرق:
@@ -65,7 +69,7 @@ npm test        # ينزّل VS Code أول مرة، نحو 340 ميجابايت
 npm run build   # يبني arabic-markdown-preview.vsix
 ```
 
-لتجربتها في VS Code عندك: من قائمة `...` في صفحة الإضافات اختر **Install from VSIX**، ثم اختر الملف. افتح `samples/all-elements.md` واضغط `Cmd+Shift+V`، أو `Ctrl+Shift+V` على Windows وLinux.
+لتجربة نسختك المبنية في VS Code: من قائمة `...` في صفحة الإضافات اختر **Install from VSIX**، ثم اختر الملف. افتح `samples/all-elements.md` واضغط `Cmd+Shift+V`، أو `Ctrl+Shift+V` على Windows وLinux.
 
 الوثائق:
 

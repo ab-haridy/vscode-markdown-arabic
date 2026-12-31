@@ -1,6 +1,6 @@
 # النشر والتراجع
 
-لم تُنشر الإضافة بعد. النشر والسحب ينفذهما صاحب المشروع وحده.
+الإضافة منشورة في [المتجر](https://marketplace.visualstudio.com/items?itemName=ab-haridy.arabic-markdown-preview) بالناشر `ab-haridy`. النشر والسحب ينفذهما صاحب المشروع وحده.
 
 ## النشر
 
@@ -8,7 +8,7 @@
 2. من `main`: `npm ci && npm test && npm run build`.
 3. ثبّت ملف VSIX عندك وافتح `samples/all-elements.md`.
 4. ارفع الملف من [صفحة إدارة الناشر](https://marketplace.visualstudio.com/manage).
-5. ضع وسم git برقم الإصدار.
+5. ضع وسم git برقم الإصدار، وأنشئ له صفحة إصدار على GitHub فيها سجل التغييرات وملف VSIX.
 
 للنشر الآلي لاحقًا استخدم النشر الموثوق من GitHub Actions، لا رمز PAT عامًا، فهذه الرموز تتوقف في 27 يناير 2027.
 
