@@ -1,10 +1,33 @@
 /**
- * The parts of markdown-it that this file uses.
- * @typedef {{ type: string, content: string, markup: string, level: number, children: Token[] | null,
- *   attrJoin(name: string, value: string): void }} Token
- * @typedef {{ tokens: Token[], Token: new (type: string, tag: string, nesting: number) => Token }} State
+ * The parts of markdown-it that this extension uses.
+ * @typedef {{
+ *   type: string, content: string, markup: string, level: number, block: boolean, meta: any,
+ *   map: [number, number] | null, children: Token[] | null,
+ *   attrJoin(name: string, value: string): void,
+ *   attrSet(name: string, value: string): void,
+ * }} Token
+ * @typedef {{
+ *   tokens: Token[], env: any,
+ *   Token: new (type: string, tag: string, nesting: number) => Token,
+ * }} State
+ * @typedef {{
+ *   src: string, env: any, md: MarkdownIt, parentType: string, blkIndent: number,
+ *   bMarks: number[], eMarks: number[], tShift: number[], sCount: number[],
+ *   push(type: string, tag: string, nesting: number): Token,
+ * }} BlockState
+ * @typedef {{
+ *   src: string, env: any, pos: number, linkLevel: number,
+ *   push(type: string, tag: string, nesting: number): Token,
+ * }} InlineState
+ * @typedef {(state: BlockState, start: number, end: number, silent: boolean) => boolean} BlockRule
+ * @typedef {(state: InlineState, silent: boolean) => boolean} InlineRule
  * @typedef {{
  *   core: { ruler: { push(name: string, rule: (state: State) => void): void } },
+ *   block: {
+ *     ruler: { before(next: string, name: string, rule: BlockRule, options: { alt: string[] }): void },
+ *     tokenize(state: BlockState, start: number, end: number): void,
+ *   },
+ *   inline: { ruler: { before(next: string, name: string, rule: InlineRule): void } },
  *   renderer: { rules: Record<string, unknown> },
  * }} MarkdownIt
  */

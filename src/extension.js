@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import { drawAlerts } from "./alerts.js";
 import { markArabicSentences } from "./direction.js";
+import { drawFootnotes } from "./footnotes.js";
 import { allowCompactLines } from "./spacing.js";
 import { drawTaskBoxes } from "./tasks.js";
 
@@ -22,6 +23,8 @@ export function activate(context) {
 		/** @param {import("./direction.js").MarkdownIt} md */
 		extendMarkdownIt: (md) => {
 			// These come first, so "[x]" and "[!NOTE]" are gone before the letters are counted.
+			// Footnotes are first of all, because they move blocks to the end of the page.
+			drawFootnotes(md, () => isOn("footnotes"));
 			drawTaskBoxes(md, () => isOn("taskLists"));
 			drawAlerts(md, () => isOn("alerts"));
 			markArabicSentences(md);
