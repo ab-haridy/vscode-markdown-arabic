@@ -1,0 +1,90 @@
+/**
+ * The parts of markdown-it that this file uses.
+ * @typedef {{ type: string, content: string, markup: string, children: Token[] | null,
+ *   attrJoin(name: string, value: string): void }} Token
+ * @typedef {{ tokens: Token[], Token: new (type: string, tag: string, nesting: number) => Token }} State
+ * @typedef {{
+ *   core: { ruler: { push(name: string, rule: (state: State) => void): void } },
+ *   renderer: { rules: Record<string, unknown> },
+ * }} MarkdownIt
+ */
+
+const MARK = "arabic_markdown_mark";
+
+/** Text that is syntax, not words: a task box, the name of an alert, an emoji code. */
+const SYNTAX = /^\[[ xX]\]|^\[![A-Za-z]+\]|:[a-z0-9_+-]+:/g;
+
+/**
+ * VS Code gives each block the direction of its first letter, so an Arabic sentence that starts
+ * with "npm" runs from the left. An invisible right-to-left mark in front of it corrects that.
+ * Only a block that starts in Latin letters and is mostly Arabic gets one.
+ *
+ * @template {MarkdownIt} T
+ * @param {T} md
+ * @returns {T}
+ */
+export function markArabicSentences(md) {
+	md.core.ruler.push(MARK, (state) => {
+		for (const token of state.tokens) {
+			if (token.type === "inline" && token.children) {
+				// The content stays empty, because VS Code builds heading anchors from it.
+				if (needsMark(words(token.children)))
+					token.children.unshift(new state.Token(MARK, "", 0));
+			} else if (token.type === "code_block") {
+				if (isMostlyArabic(token.content))
+					token.attrJoin("class", "arabic-markdown-code");
+			} else if (token.type === "html_block") {
+				token.content = directSummaries(token.content);
+			}
+		}
+	});
+	md.renderer.rules[MARK] = () =>
+		'<span class="arabic-markdown-mark" aria-hidden="true">&rlm;</span>';
+	return md;
+}
+
+/**
+ * What the reader reads: no code, HTML or bare addresses.
+ * @param {Token[]} children
+ */
+function words(children) {
+	let text = "";
+	let inAddress = false;
+	for (const { type, markup, content } of children) {
+		if (type === "link_open")
+			inAddress = markup === "linkify" || markup === "autolink";
+		else if (type === "link_close") inAddress = false;
+		else if (type === "text" && !inAddress) text += content;
+		else if (type === "softbreak" || type === "hardbreak") text += "\n";
+	}
+	return text;
+}
+
+/** @param {string} text */
+function needsMark(text) {
+	return !/^\P{L}*\p{Script=Arabic}/u.test(text) && isMostlyArabic(text);
+}
+
+/** @param {string} text */
+function isMostlyArabic(text) {
+	const plain = text.replace(SYNTAX, "");
+	const arabic = plain.match(/(?=\p{L})\p{Script=Arabic}/gu)?.length ?? 0;
+	const all = plain.match(/\p{L}/gu)?.length ?? 0;
+	return arabic * 2 > all;
+}
+
+/**
+ * VS Code gives no direction to raw HTML, so a summary follows the first raw text of the page.
+ * A direction that the author wrote is kept.
+ * @param {string} html
+ */
+function directSummaries(html) {
+	return html.replace(
+		/<summary((?:\s[^>]*)?)>([\s\S]*?)<\/summary>/gi,
+		(whole, attributes, inner) => {
+			if (/\sdir\s*=/i.test(attributes)) return whole;
+			const arabic = isMostlyArabic(inner.replace(/<[^>]*>/g, ""));
+			return `<summary${attributes} dir="${arabic ? "rtl" : "auto"}">${inner}</summary>`;
+		},
+	);
+}

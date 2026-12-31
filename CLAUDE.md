@@ -1,6 +1,6 @@
 # Arabic Markdown Preview
 
-إضافة VS Code تصلح عرض العربية داخل معاينة Markdown المدمجة. هي الآن ملف أنماط واحد بلا كود يعمل عند المستخدم. الكود الموجود للاختبار فقط.
+إضافة VS Code تصلح عرض العربية داخل معاينة Markdown المدمجة. هي ملف أنماط، وملحق markdown-it صغير يعمل عند المستخدم بلا تبعيات.
 
 ## اقرأ أولًا
 
@@ -10,7 +10,7 @@
 
 ## البنية
 
-`styles/preview.css` هو الإضافة. `test/vscode.ts` يفتح VS Code حقيقية، و`test/preview.test.ts` يقيس ما فيها، والعينات في `test/fixtures/`. `samples/all-elements.md` للنظر بالعين، لا للاختبار.
+`styles/preview.css` هو التنسيق، و`src/direction.js` يعرف الجملة التي أغلبها عربي. `test/vscode.ts` يفتح VS Code حقيقية، وملفات `test/*.test.ts` تقيس ما فيها، والعينات في `test/fixtures/`. `samples/all-elements.md` للنظر بالعين، لا للاختبار.
 
 ## الأوامر
 

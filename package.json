@@ -24,12 +24,21 @@
 		"preview",
 		"bidi"
 	],
+	"main": "./src/extension.js",
+	"activationEvents": [],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": true
+		}
+	},
 	"contributes": {
+		"markdown.markdownItPlugins": true,
 		"markdown.previewStyles": [
 			"./styles/preview.css"
 		]
 	},
 	"files": [
+		"src",
 		"styles",
 		"README.md"
 	],

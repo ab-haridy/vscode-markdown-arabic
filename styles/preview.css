@@ -58,6 +58,13 @@
 	text-align: start;
 }
 
-.markdown-body li > pre {
+/* A fenced block has no direction, so Arabic text in raw HTML can turn every one of them around. */
+.markdown-body pre:not([dir]) {
 	direction: ltr;
+}
+
+/* An indented block that is mostly Arabic is text, not code. The plugin in src/ marks it. */
+.markdown-body pre.arabic-markdown-code {
+	direction: rtl;
+	text-align: right;
 }
