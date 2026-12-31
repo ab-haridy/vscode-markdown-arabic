@@ -32,20 +32,20 @@ npm run build   # يبني arabic-markdown-preview.vsix
 - [البحث](docs/research.md): عناصر Markdown والعيوب المقيسة والمنافسون
 - [النشر والتراجع](docs/publishing.md)
 
-## About the author
+## عن المؤلف
 
-<img align="left" width="96" height="96" src="https://github.com/ab-haridy.png?size=192" alt="Abdelrahman Haridy">
+<img align="right" width="96" height="96" src="https://github.com/ab-haridy.png?size=192" alt="عبدالرحمن هريدي">
 
-**Abdelrahman Haridy**<br>
-Senior Software Developer · Riyadh, Saudi Arabia
+**عبدالرحمن هريدي**<br>
+مطور برمجيات أول · الرياض، المملكة العربية السعودية
 
-<a href="https://www.linkedin.com/in/abhar/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-abhar-0A66C2"></a> <a href="https://github.com/ab-haridy"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-ab--haridy-181717?logo=github"></a>
+<p dir="rtl"><a href="https://www.linkedin.com/in/abhar/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-abhar-0A66C2"></a> <a href="https://github.com/ab-haridy"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-ab--haridy-181717?logo=github"></a></p>
 
-<br clear="left">
+<br clear="right">
 
-Abdelrahman has been building and shipping software since 2015: more than 70 digital projects for clients, employers and his own products.
+يبني عبدالرحمن البرمجيات ويطلقها منذ 2015: أكثر من 70 مشروعًا رقميًا لعملاء وجهات عمل ولمنتجاته الخاصة.
 
-- **Builds:** web applications and admin dashboards in Angular, React and Next.js, NestJS back ends, WordPress, and Arabic right-to-left interfaces, including front ends on the Saudi Digital Government Authority (DGA) design system.
-- **At scale:** has led front-end work on large platforms, including a global healthcare company's medical site serving 19 countries.
-- **Products:** his templates and Angular components on Envato have sold 125 times.
-- **Teaches:** has taught tech skills at several Egyptian universities, trained web developers at Egypt's Information Technology Institute (ITI) from 2016 to 2019, and is listed among the Top 50 front-end mentors on ADPList.
+- **يبني:** تطبيقات ويب ولوحات تحكم بـ Angular وReact وNext.js، وأنظمة خلفية بـ NestJS، ومواقع WordPress، وواجهات عربية من اليمين إلى اليسار، منها واجهات على نظام التصميم لهيئة الحكومة الرقمية السعودية (DGA).
+- **على نطاق واسع:** قاد تطوير الواجهات في منصات كبيرة، منها الموقع الطبي لشركة رعاية صحية عالمية يخدم 19 دولة.
+- **المنتجات:** بيعت قوالبه ومكونات Angular التي طوّرها على Envato ‏125 مرة.
+- **يعلّم:** درّس المهارات التقنية في عدة جامعات مصرية، ودرّب مطوري الويب في معهد تكنولوجيا المعلومات (ITI) بمصر من 2016 إلى 2019، وهو ضمن قائمة أفضل 50 مرشدًا في تطوير الواجهات على ADPList.
